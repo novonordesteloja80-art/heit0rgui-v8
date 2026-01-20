@@ -1,0 +1,129 @@
+-- heit0rgui v8 (LOCAL)
+
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local player = Players.LocalPlayer
+
+local DECAL_ID = "rbxassetid://99978964397860"
+
+-- GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "heit0rgui_v8"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 320, 0, 420)
+frame.Position = UDim2.new(0.5, -160, 0.5, -210)
+frame.BackgroundColor3 = Color3.fromRGB(0,0,0)
+frame.BorderColor3 = Color3.fromRGB(255,255,255)
+frame.Parent = gui
+
+-- ✅ SIMPLE DRAG (TRUE)
+frame.Active = true
+frame.Draggable = true
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1,0,0,40)
+title.BackgroundTransparency = 1
+title.Text = "heit0rgui v8"
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.Parent = frame
+
+-- Button maker
+local y = 50
+local function makeButton(text)
+	local b = Instance.new("TextButton")
+	b.Size = UDim2.new(1,-20,0,35)
+	b.Position = UDim2.new(0,10,0,y)
+	b.BackgroundColor3 = Color3.fromRGB(20,20,20)
+	b.BorderColor3 = Color3.fromRGB(255,255,255)
+	b.TextColor3 = Color3.fromRGB(255,255,255)
+	b.Font = Enum.Font.Gotham
+	b.TextSize = 14
+	b.Text = text
+	b.Parent = frame
+	y += 40
+	return b
+end
+
+-- Decal Spam (ALL PARTS)
+makeButton("Decal Spam").MouseButton1Click:Connect(function()
+	for _, obj in ipairs(workspace:GetDescendants()) do
+		if obj:IsA("BasePart") then
+			for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+				local d = Instance.new("Decal")
+				d.Texture = DECAL_ID
+				d.Face = face
+				d.Parent = obj
+			end
+		end
+	end
+end)
+
+-- Skybox
+makeButton("Skybox").MouseButton1Click:Connect(function()
+	local sky = Lighting:FindFirstChild("heit0rSky") or Instance.new("Sky")
+	sky.Name = "heit0rSky"
+	sky.SkyboxBk = DECAL_ID
+	sky.SkyboxDn = DECAL_ID
+	sky.SkyboxFt = DECAL_ID
+	sky.SkyboxLf = DECAL_ID
+	sky.SkyboxRt = DECAL_ID
+	sky.SkyboxUp = DECAL_ID
+	sky.Parent = Lighting
+end)
+
+-- Particles
+makeButton("Particles").MouseButton1Click:Connect(function()
+	if not player.Character then return end
+	local hrp = player.Character:FindFirstChild("HumanoidRootPart")
+	if not hrp then return end
+
+	local part = Instance.new("Part", workspace)
+	part.Anchored = true
+	part.CanCollide = false
+	part.Transparency = 1
+	part.Position = hrp.Position
+
+	local att = Instance.new("Attachment", part)
+	local p = Instance.new("ParticleEmitter", att)
+	p.Texture = DECAL_ID
+	p.Rate = 150
+	p.Lifetime = NumberRange.new(3)
+
+	game:GetService("Debris"):AddItem(part, 6)
+end)
+
+-- Hint (REAL HINT)
+makeButton("Hint").MouseButton1Click:Connect(function()
+	local hint = Instance.new("Hint")
+	hint.Text = "team heit0rkidd is back"
+	hint.Parent = workspace
+	task.wait(5)
+	hint:Destroy()
+end)
+
+-- Message
+makeButton("Message").MouseButton1Click:Connect(function()
+	local msg = Instance.new("Message")
+	msg.Text = "heit0rkidd is goat"
+	msg.Parent = workspace
+	task.wait(5)
+	msg:Destroy()
+end)
+
+-- Kill All (YOU DIE)
+makeButton("Kill All").MouseButton1Click:Connect(function()
+	if player.Character and player.Character:FindFirstChild("Humanoid") then
+		player.Character.Humanoid.Health = 0
+	end
+end)
+
+-- Shutdown (YOU KICK)
+makeButton("Shutdown").MouseButton1Click:Connect(function()
+	player:Kick("heit0rkidd is haxxing game")
+end)
